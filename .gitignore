@@ -6,6 +6,11 @@ env/
 # Environment variables
 .env
 
+# Database (ローカルDBを除外)
+*.sqlite
+*.sqlite3
+blog.sqlite
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
