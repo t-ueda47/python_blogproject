@@ -13,6 +13,7 @@ class Blogpost(db.Model):
     """
     ブログ投稿テーブル (posted) のモデル定義
     """
+
     __tablename__ = "posted"
 
     # 主キー (投稿記事ID・自動連番)
@@ -26,5 +27,3 @@ class Blogpost(db.Model):
 
     # 投稿日 (デフォルトで今日の日付を自動設定)
     create_at = db.Column(db.Date, default=datetime.today())
-    
-    
