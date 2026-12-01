@@ -26,4 +26,4 @@ class Blogpost(db.Model):
     contents = db.Column(db.Text, nullable=False)
 
     # 投稿日 (デフォルトで今日の日付を自動設定)
-    create_at = db.Column(db.Date, default=datetime.today())
+    create_at = db.Column(db.Date, default=datetime.today)

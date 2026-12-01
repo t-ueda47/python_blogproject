@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記事投稿</title>
+    <!-- Bootstrap CSS の読み込み -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container mt-5" style="max-width: 600px;">
+        <h2 class="mb-4">新規記事の投稿</h2>
+
+        <form action="{{ url_for('crud.article') }}" method="POST" novalidate>
+            <!-- CSRF対策トークン -->
+            {{ form.csrf_token }}
+
+            <!-- タイトル入力欄 -->
+            <div class="mb-4 position-relative">
+                {{ form.post_title.label(class="form-label") }}
+                {% if form.post_title.errors %}
+                {{ form.post_title(class="form-control is-invalid", placeholder="タイトルを入力") }}
+                <div class="invalid-tooltip">
+                    {% for error in form.post_title.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% else %}
+                {{ form.post_title(class="form-control", placeholder="タイトルを入力") }}
+                {% endif %}
+            </div>
+
+            <!-- 本文入力欄 -->
+            <div class="mb-4 position-relative">
+                {{ form.post_contents.label(class="form-label") }}
+                {% if form.post_contents.errors %}
+                {{ form.post_contents(class="form-control is-invalid", rows="5", placeholder="本文を入力") }}
+                <div class="invalid-tooltip">
+                    {% for error in form.post_contents.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% else %}
+                {{ form.post_contents(class="form-control", rows="5", placeholder="本文を入力") }}
+                {% endif %}
+            </div>
+
+            <!-- 送信ボタン -->
+            <div class="mb-3">
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
