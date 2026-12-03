@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}新規記事投稿 - Clean Blog{% endblock %}
+
+{% block header %}
+<header class="masthead masthead-post">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="page-heading">
+                    <h1>新規記事の投稿</h1>
+                    <span class="subheading">管理者専用ページ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block contents %}
+<div class="container px-4 px-lg-5 my-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+        <div class="col-md-10 col-lg-8 col-xl-7">
+            <form action="{{ url_for('crud.article') }}" method="POST" novalidate>
+                {{ form.csrf_token }}
+
+                <!-- タイトル入力欄 -->
+                <div class="mb-4 position-relative">
+                    {{ form.post_title.label(class="form-label") }}
+                    {% if form.post_title.errors %}
+                    {{ form.post_title(class="form-control is-invalid", placeholder="タイトルを入力") }}
+                    <div class="invalid-tooltip">
+                        {% for error in form.post_title.errors %}
+                        {{ error }}
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.post_title(class="form-control", placeholder="タイトルを入力") }}
+                    {% endif %}
+                </div>
+
+                <!-- 本文入力欄 -->
+                <div class="mb-4 position-relative">
+                    {{ form.post_contents.label(class="form-label") }}
+                    {% if form.post_contents.errors %}
+                    {{ form.post_contents(class="form-control is-invalid", rows="5", placeholder="本文を入力") }}
+                    <div class="invalid-tooltip">
+                        {% for error in form.post_contents.errors %}
+                        {{ error }}
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.post_contents(class="form-control", rows="5", placeholder="本文を入力") }}
+                    {% endif %}
+                </div>
+
+                <!-- 送信ボタン -->
+                <div class="mb-3">
+                    {{ form.submit(class="btn btn-primary") }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
