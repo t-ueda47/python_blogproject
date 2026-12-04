@@ -10,9 +10,11 @@ Flask アプリケーションの初期化、設定ファイル (settings.py) �
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
+from sqlalchemy import select
 
 # crud アプリのモジュール views.py から Blueprint「crud」をインポート
 from apps.crud.views import crud
+from apps import models
 
 app = Flask(__name__)
 
@@ -30,7 +32,12 @@ app.register_blueprint(crud)
 @app.route("/")
 def index():
     """トップページ (/) のルーティング"""
-    return render_template("index.html")
+    # 記事レコードを id の降順（最新順）で取得するクエリ
+    stmt = select(models.Blogpost).order_by(models.Blogpost.id.desc())
+    entries = db.session.execute(stmt).scalars().all()
+
+    # rows という変数名で index.html へデータを渡す
+    return render_template("index.html", rows=entries)
 
 
 @app.route("/about")
