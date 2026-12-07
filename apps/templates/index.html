@@ -6,9 +6,7 @@ endblock %} {% block header %}
             <div class="col-md-10 col-lg-8 col-xl-7">
                 <div class="site-heading">
                     <h1>Clean Blog</h1>
-                    <span class="subheading"
-                        >A Blog Theme by Start Bootstrap</span
-                    >
+                    <span class="subheading">A Blog Theme by Start Bootstrap</span>
                 </div>
             </div>
         </div>
@@ -21,7 +19,7 @@ endblock %} {% block header %}
             <!-- ① DBから渡された rows を1件ずつ entry として取り出す -->
             {% for entry in rows %}
             <div class="post-preview">
-                <a href="{{ url_for('show_entry', entry_id=entry.id) }}"></a>
+                <a href="{{ url_for('show_entry', entry_id=entry.id) }}">
                     <!-- ② 記事タイトルの動的出力 -->
                     <h2 class="post-title">{{ entry.title }}</h2>
                     <!-- ③ 本文冒頭（80文字制限）の出力 -->
