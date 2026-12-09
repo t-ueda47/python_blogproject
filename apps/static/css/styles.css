@@ -10809,3 +10809,6 @@ header.masthead.masthead-contact {
 header.masthead.masthead-post {
   background-image: url("../assets/img/post-bg.jpg");
 }
+header.masthead.masthead-detail {
+  background-image: url("../assets/img/detail-bg.jpg");
+}
