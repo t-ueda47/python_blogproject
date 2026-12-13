@@ -20,3 +20,21 @@ class ArticlePost(FlaskForm):
 
     # 3. 送信ボタン
     submit = SubmitField("投稿する")
+
+
+# 管理者ログイン用のフォームクラス
+class AdminForm(FlaskForm):
+    """管理者ログイン用のフォームクラス"""
+
+    # 管理者名の入力欄 (1行テキスト)
+    username = StringField(
+        "管理者名", validators=[DataRequired(message="入力が必要です。")]
+    )
+
+    # パスワードの入力欄 (1行テキスト)
+    password = StringField(
+        "パスワード", validators=[DataRequired(message="入力が必要です。")]
+    )
+
+    # 送信ボタン
+    submit = SubmitField("ログイン")
