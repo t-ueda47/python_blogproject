@@ -14,7 +14,6 @@ from sqlalchemy import select
 from apps.crud import forms
 from apps import models
 
-
 # 識別名を crud にして Blueprint オブジェクトを生成
 crud = Blueprint(
     "crud",
@@ -25,7 +24,7 @@ crud = Blueprint(
 
 
 # 記事投稿ページのルーティングとビュー関数
-@crud.route('/create', methods=['GET', 'POST'])
+@crud.route("/create", methods=["GET", "POST"])
 def article():
     """記事投稿ページの表示およびフォーム送信（DB登録）を処理するビュー関数。"""
 
@@ -39,15 +38,15 @@ def article():
     if form_art.validate_on_submit():
         blogpost = models.Blogpost(
             title=form_art.post_title.data,
-            contents=form_art.post_contents.data
+            contents=form_art.post_contents.data,
         )
         db.session.add(blogpost)
         db.session.commit()
 
-        return redirect(url_for('crud.article'))
+        return redirect(url_for("crud.article"))
 
     # 画面アクセス時（GET）またはバリデーションエラー時
-    return render_template('create.html', form=form_art)
+    return render_template("create.html", form=form_art)
 
 
 # ① 削除ページのログインルーティング (/admindelete)
@@ -64,6 +63,7 @@ def login_del():
             form.username.data != current_app.config["USERNAME"]
             or form.password.data != current_app.config["PASSWORD"]
         ):
+            form.username.errors.append("ユーザー名またはパスワードが違います。")
             return render_template("login_delete.html", form=form)
         else:
             session["logged_in"] = True
