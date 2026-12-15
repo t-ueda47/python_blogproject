@@ -4,7 +4,7 @@ venv/
 env/
 
 # Environment variables
-.env
+#.env
 
 # Database (ローカルDBを除外)
 *.sqlite

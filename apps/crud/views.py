@@ -60,8 +60,8 @@ def login_del():
     if form.validate_on_submit():
         # current_app を使用して settings.py の設定値を安全に参照
         if (
-            form.username.data != current_app.config["USERNAME"]
-            or form.password.data != current_app.config["PASSWORD"]
+            form.username.data != current_app.config["ADMIN_USERNAME"]
+            or form.password.data != current_app.config["ADMIN_PASSWORD"]
         ):
             form.username.errors.append("ユーザー名またはパスワードが違います。")
             return render_template("login_delete.html", form=form)
