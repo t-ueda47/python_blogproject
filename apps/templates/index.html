@@ -1,46 +1,80 @@
-{% extends 'base.html' %} {% block title %}Clean Blog - Start Bootstrap Theme{%
-endblock %} {% block header %}
-<header class="masthead masthead-home">
+{% extends 'base.html' %}
+
+{% block title %}Clean Blog - Contact{% endblock %}
+
+{% block header %}
+<header class="masthead masthead-contact">
     <div class="container position-relative px-4 px-lg-5">
         <div class="row gx-4 gx-lg-5 justify-content-center">
             <div class="col-md-10 col-lg-8 col-xl-7">
-                <div class="site-heading">
-                    <h1>Clean Blog</h1>
-                    <span class="subheading">A Blog Theme by Start Bootstrap</span>
+                <div class="page-heading">
+                    <h1>Contact Me</h1>
+                    <span class="subheading">Have questions? I have answers.</span>
                 </div>
             </div>
         </div>
     </div>
 </header>
-{% endblock %} {% block contents %}
-<div class="container px-4 px-lg-5">
-    <div class="row gx-4 gx-lg-5 justify-content-center">
-        <div class="col-md-10 col-lg-8 col-xl-7">
-            <!-- ① DBから渡された rows を1件ずつ entry として取り出す -->
-            {% for entry in rows %}
-            <div class="post-preview">
-                <a href="{{ url_for('show_entry', entry_id=entry.id) }}">
-                    <!-- ② 記事タイトルの動的出力 -->
-                    <h2 class="post-title">{{ entry.title }}</h2>
-                    <!-- ③ 本文冒頭（80文字制限）の出力 -->
-                    <h3 class="post-subtitle">
-                        {{ entry.contents|truncate(80) }}
-                    </h3>
-                </a>
-                <p class="post-meta">
-                    <!-- ④ 投稿日時の動的出力 -->
-                    Posted on {{ entry.create_at }}
-                </p>
-            </div>
-            <hr class="my-4" />
-            {% endfor %}
-            <!-- ⑤ ループ処理の終了 -->
+{% endblock %}
 
-            <!-- ここを追加：ページネーションリンクの表示エリア -->
-            <div class="d-flex justify-content-center mb-4">
-                {{ pagination.links }}
+{% block contents %}
+<main class="mb-4">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <p>Want to get in touch? Fill out the form below to send me a message and I will get back to you as soon
+                    as possible!</p>
+
+                <!-- 送信完了メッセージ（フラッシュメッセージ）の表示 -->
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-success" role="alert">
+                    {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <div class="my-5">
+                    <form method="POST" novalidate>
+                        {{ form.csrf_token }}
+
+                        <!-- お名前 -->
+                        <div class="form-floating mb-3">
+                            {{ form.username(class="form-control", id="name", placeholder="Enter your name...") }}
+                            <label for="name">Name（お名前）</label>
+                            {% for error in form.username.errors %}
+                            <span style="color: red; font-size: 0.9rem;">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <!-- メールアドレス -->
+                        <div class="form-floating mb-3">
+                            {{ form.email(class="form-control", id="email", placeholder="Enter your email...") }}
+                            <label for="email">Email address（メールアドレス）</label>
+                            {% for error in form.email.errors %}
+                            <span style="color: red; font-size: 0.9rem;">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <!-- お問い合わせ内容 -->
+                        <div class="form-floating mb-3">
+                            {{ form.message(class="form-control", id="message", placeholder="Enter your message
+                            here...", style="height: 12rem") }}
+                            <label for="message">Message（お問い合わせ内容）</label>
+                            {% for error in form.message.errors %}
+                            <span style="color: red; font-size: 0.9rem;">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <br />
+                        <!-- 送信ボタン -->
+                        {{ form.submit(class="btn btn-primary text-uppercase") }}
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</main>
 {% endblock %}
