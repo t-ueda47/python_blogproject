@@ -12,15 +12,21 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from sqlalchemy import select
 from flask_paginate import Pagination, get_page_parameter
+from flask_mailman import Mail
 
 # crud アプリのモジュール views.py から Blueprint「crud」をインポート
 from apps.crud.views import crud
 from apps import models
 
+from apps.contact.views import contact
+
 app = Flask(__name__)
 
 # 設定ファイル（settings.py）を読み込む
 app.config.from_pyfile("settings.py")
+
+# Flask-Mailman の初期化
+mail = Mail(app)
 
 # SQLAlchemy と Migrate の初期化
 db = SQLAlchemy(app)
@@ -28,6 +34,9 @@ migrate = Migrate(app, db)
 
 # Flask オブジェクト（app）に Blueprint「crud」を登録
 app.register_blueprint(crud)
+
+# Flask オブジェクト（app）に Blueprint「contact」を登録
+app.register_blueprint(contact)
 
 
 @app.route("/")
@@ -68,12 +77,6 @@ def about():
 def post():
     """記事詳細 ページ (/post) のルーティング"""
     return render_template("post.html")
-
-
-@app.route("/contact")
-def contact():
-    """お問い合わせ ページ (/contact) のルーティング"""
-    return render_template("contact.html")
 
 
 @app.route("/entries/<int:entry_id>")
